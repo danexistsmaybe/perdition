@@ -1,0 +1,94 @@
+[gd_scene load_steps=8 format=3 uid="uid://f4b33j6ar828"]
+
+[ext_resource type="Texture2D" uid="uid://dciife5qnf3j3" path="res://Assets/Objects/Eyes/purple-gold-eye.png" id="1_ca5iw"]
+[ext_resource type="Script" uid="uid://cjdyl8jcxsi27" path="res://Scripts/Things/eye.gd" id="1_o105m"]
+
+[sub_resource type="Animation" id="Animation_5mgyp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_o105m"]
+resource_name = "open"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.266667, 0.466667, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 4, 6, 8, 9, 10, 11, 12, 13, 14]
+}
+
+[sub_resource type="Animation" id="Animation_7rd7f"]
+resource_name = "roll"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.566667, 0.733333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [15, 14, 19, 23]
+}
+
+[sub_resource type="Animation" id="Animation_ca5iw"]
+resource_name = "seizure"
+length = 0.28
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.000856492, 0.07, 0.14, 0.21),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [21, 23, 24, 23, 25]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7rd7f"]
+_data = {
+&"RESET": SubResource("Animation_5mgyp"),
+&"open": SubResource("Animation_o105m"),
+&"roll": SubResource("Animation_7rd7f"),
+&"seizure": SubResource("Animation_ca5iw")
+}
+
+[node name="PurpleGoldEye" type="Node2D"]
+script = ExtResource("1_o105m")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ca5iw")
+hframes = 26
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_7rd7f")
+}
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(0, -9, -6, -8, -11, -5, -16, 0, -16, 2, -4, 8, 3, 8, 11, 5, 16, 2, 16, 0, 10, -6, 6, -8, 3, -9)
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]

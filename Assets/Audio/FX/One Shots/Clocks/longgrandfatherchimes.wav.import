@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://2y5l1p07rnay"
+path="res://.godot/imported/longgrandfatherchimes.wav-e25cc7705a4b5b3c3b26f9960aa7bb0b.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/FX/One Shots/Clocks/longgrandfatherchimes.wav"
+dest_files=["res://.godot/imported/longgrandfatherchimes.wav-e25cc7705a4b5b3c3b26f9960aa7bb0b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

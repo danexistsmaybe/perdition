@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bbe0mu43hcg4o"]
+
+[ext_resource type="Script" uid="uid://d2qjxqc0patd8" path="res://Scripts/Things/doorframe.gd" id="1_2tx66"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qpkx"]
+size = Vector2(16, 2)
+
+[node name="Doorframe" type="Area2D"]
+collision_layer = 16
+script = ExtResource("1_2tx66")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_6qpkx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

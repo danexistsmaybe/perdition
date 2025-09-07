@@ -1,0 +1,55 @@
+[gd_scene load_steps=10 format=3 uid="uid://qqs05e3wo1in"]
+
+[ext_resource type="Script" uid="uid://27xg6mjmkk0i" path="res://Scripts/Things/clock.gd" id="1_2hlu8"]
+[ext_resource type="Texture2D" uid="uid://c4b1f26c84k2d" path="res://Assets/Objects/Sheets/clock_sheet.png" id="1_o7vrp"]
+[ext_resource type="AudioStream" uid="uid://dtcveaofmnvy8" path="res://Assets/Audio/FX/One Shots/Clocks/clock_tick.wav" id="3_rx0i4"]
+[ext_resource type="Texture2D" uid="uid://n0dwl5cdadgs" path="res://Assets/Objects/Sheets/grandfather_clock_base_sheet.png" id="4_5iqow"]
+[ext_resource type="AudioStream" uid="uid://ccbxujkovt861" path="res://Assets/Audio/FX/One Shots/Clocks/grandfather.mp3" id="5_rx0i4"]
+[ext_resource type="AudioStream" uid="uid://2y5l1p07rnay" path="res://Assets/Audio/FX/One Shots/Clocks/longgrandfatherchimes.wav" id="6_rx0i4"]
+[ext_resource type="AudioStream" uid="uid://cf5vgejwbhoet" path="res://Assets/Audio/FX/One Shots/Clocks/alarmclock.wav" id="7_5ladh"]
+[ext_resource type="AudioStream" uid="uid://dgl6jtxdm3rx0" path="res://Assets/Audio/FX/One Shots/Clocks/small_chime.wav" id="8_tfti6"]
+[ext_resource type="AudioStream" uid="uid://cxt1vssitagc3" path="res://Assets/Audio/FX/One Shots/Clocks/chime_composed.wav" id="9_krltd"]
+
+[node name="SpriteSheet" type="Sprite2D"]
+texture = ExtResource("1_o7vrp")
+hframes = 8
+vframes = 6
+frame = 16
+script = ExtResource("1_2hlu8")
+
+[node name="Clock" type="Node2D" parent="."]
+
+[node name="TickSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_rx0i4")
+volume_db = -15.0
+
+[node name="GrandfatherBase" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, 8)
+texture = ExtResource("4_5iqow")
+hframes = 8
+
+[node name="GrandfatherSoundShort" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_rx0i4")
+volume_db = 4.0
+
+[node name="GrandfatherSoundLong" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_rx0i4")
+volume_db = 10.0
+
+[node name="AlarmSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_5ladh")
+volume_db = 2.0
+
+[node name="ChimeSoundSimple" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_tfti6")
+volume_db = -17.568
+
+[node name="ChimeSoundComposed" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_krltd")
+volume_db = 2.0
+
+[connection signal="finished" from="TickSound" to="." method="_on_tick_sound_finished"]
+[connection signal="finished" from="AlarmSound" to="." method="_on_alarm_sound_finished"]
+[connection signal="finished" from="ChimeSoundSimple" to="." method="_on_chime_sound_simple_finished"]
+[connection signal="finished" from="ChimeSoundComposed" to="." method="_on_chime_sound_composed_finished"]

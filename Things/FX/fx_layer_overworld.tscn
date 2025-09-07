@@ -1,0 +1,89 @@
+[gd_scene load_steps=21 format=3 uid="uid://bsfwswg0clgyn"]
+
+[ext_resource type="PackedScene" uid="uid://d4cro7njsyqgo" path="res://Things/FX/fx_manager.tscn" id="1_1e7tg"]
+[ext_resource type="Shader" uid="uid://b4mocqr35cwo1" path="res://Resources/Shaders/Screen/mist.gdshader" id="2_t1b3f"]
+[ext_resource type="PackedScene" uid="uid://cyc4qvrt52nt4" path="res://Resources/Sprites/pixel_unit.tscn" id="3_8qqfa"]
+[ext_resource type="Shader" uid="uid://bf6nk482kddja" path="res://Resources/Shaders/slide_in.gdshader" id="3_w4ov2"]
+[ext_resource type="Shader" uid="uid://dgac85gf6u56y" path="res://Resources/Shaders/slide_out.gdshader" id="4_tmgeb"]
+[ext_resource type="Shader" uid="uid://bcrjf00t7p2ff" path="res://Resources/Shaders/Screen/warp.gdshader" id="5_tmgeb"]
+[ext_resource type="Shader" uid="uid://8h28grajir7y" path="res://Resources/Shaders/Screen/convolution_warp.gdshader" id="6_fu6tf"]
+[ext_resource type="Shader" uid="uid://b3tduywigxjwd" path="res://Resources/Shaders/Screen/radial_gradient.gdshader" id="6_v6oqw"]
+[ext_resource type="Shader" uid="uid://diraql2s6my6l" path="res://Resources/Shaders/Screen/darkness.gdshader" id="7_4qbct"]
+[ext_resource type="Shader" uid="uid://jn5rfwpvwe5b" path="res://Resources/Shaders/Screen/linear_gradient.gdshader" id="7_7xyd8"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_t1b3f"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8qqfa"]
+seamless = true
+noise = SubResource("FastNoiseLite_t1b3f")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8qqfa"]
+shader = ExtResource("2_t1b3f")
+shader_parameter/noise = SubResource("NoiseTexture2D_8qqfa")
+shader_parameter/strength = 0.4
+shader_parameter/flow_speed_1 = 0.01
+shader_parameter/flow_speed_2 = 0.005
+shader_parameter/flow_direction_1 = Vector2(0.5, 0.5)
+shader_parameter/flow_direction_2 = Vector2(0.2, -0.8)
+shader_parameter/color_resolution = 15.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v6oqw"]
+shader = ExtResource("3_w4ov2")
+shader_parameter/time = 500.0
+shader_parameter/start_time = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7xyd8"]
+shader = ExtResource("4_tmgeb")
+shader_parameter/time = 500.0
+shader_parameter/start_time = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fu6tf"]
+shader = ExtResource("5_tmgeb")
+shader_parameter/strength = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_08820"]
+shader = ExtResource("6_fu6tf")
+shader_parameter/edge_color = Vector4(0, 0, 0, 0)
+shader_parameter/seed = 0.0
+shader_parameter/strength = 1.0
+shader_parameter/zoom_factor = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qi0r2"]
+shader = ExtResource("7_4qbct")
+shader_parameter/enable_pulse = true
+shader_parameter/strength = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4qbct"]
+shader = ExtResource("6_v6oqw")
+shader_parameter/inner_color = Vector4(0, 0, 0, 0)
+shader_parameter/outer_color = Vector4(0, 0, 0, 0)
+shader_parameter/linear_scale = 0.0
+shader_parameter/exp_scale = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vscmr"]
+shader = ExtResource("7_7xyd8")
+shader_parameter/color1 = Vector4(0, 0, 0, 0)
+shader_parameter/color2 = Vector4(0, 0, 0, 0)
+shader_parameter/direction = Vector2(0, 0)
+shader_parameter/linear_scale = 0.0
+shader_parameter/exp_scale = 0.0
+
+[node name="FxLayerOverworld" type="CanvasLayer"]
+layer = 2
+
+[node name="FxManager" parent="." instance=ExtResource("1_1e7tg")]
+position = Vector2(160, 90)
+Mist = SubResource("ShaderMaterial_8qqfa")
+SlideIn = SubResource("ShaderMaterial_v6oqw")
+SlideOut = SubResource("ShaderMaterial_7xyd8")
+Warp = SubResource("ShaderMaterial_fu6tf")
+EdgeWarp = SubResource("ShaderMaterial_08820")
+DarkTendrils = SubResource("ShaderMaterial_qi0r2")
+RadialGradient = SubResource("ShaderMaterial_4qbct")
+LinearGradient = SubResource("ShaderMaterial_vscmr")
+PixelUnitSprite = ExtResource("3_8qqfa")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="FxManager"]
+position = Vector2(-160, -90)
+
+[node name="Parallax2D" type="Parallax2D" parent="FxManager"]

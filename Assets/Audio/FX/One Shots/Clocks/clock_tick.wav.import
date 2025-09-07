@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dtcveaofmnvy8"
+path="res://.godot/imported/clock_tick.wav-2da0b4a99cff0934426daf5c09980b9d.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/FX/One Shots/Clocks/clock_tick.wav"
+dest_files=["res://.godot/imported/clock_tick.wav-2da0b4a99cff0934426daf5c09980b9d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

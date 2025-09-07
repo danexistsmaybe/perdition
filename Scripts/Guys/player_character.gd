@@ -5,7 +5,7 @@ extends CharacterBody2D
 # references
 
 # some stats
-var walk_speed := 70
+var walk_speed := 80
 
 # machinery
 var timers := {}
@@ -25,7 +25,9 @@ func _ready():
 	true_position = position
 
 func _process(_delta):
-	position = Vector2(round(true_position.x), round(true_position.y))
+	if velocity.length() < .01 and not (Input.is_action_pressed("left") or Input.is_action_pressed("right") or Input.is_action_pressed("down") or Input.is_action_pressed("up")):
+		#position = Vector2(round(position.x), round(position.y))
+		pass
 
 func _physics_process(_delta):
 	process_controls()

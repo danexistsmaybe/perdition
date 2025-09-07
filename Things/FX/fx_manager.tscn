@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d4cro7njsyqgo"]
+
+[ext_resource type="Script" uid="uid://ddktqbqu5rv5a" path="res://Scripts/Management/fx_manager.gd" id="1_lbs4w"]
+
+[node name="FxManager" type="Node2D"]
+script = ExtResource("1_lbs4w")

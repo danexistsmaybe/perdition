@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3 uid="uid://cwow2epdh08ob"]
+
+[ext_resource type="Shader" uid="uid://dgac85gf6u56y" path="res://Resources/Shaders/slide_out.gdshader" id="1_c10ra"]
+[ext_resource type="Texture2D" uid="uid://cnirukbqp4fha" path="res://Assets/Misc/black1x1.png" id="2_qtm0e"]
+[ext_resource type="Script" uid="uid://5cm6joc3k2pf" path="res://Scripts/Misc/suicide.gd" id="3_qtm0e"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hfgk0"]
+shader = ExtResource("1_c10ra")
+shader_parameter/time = 500.0
+shader_parameter/start_time = 0.0
+
+[node name="SlideOut" type="Sprite2D"]
+material = SubResource("ShaderMaterial_hfgk0")
+scale = Vector2(180, 180)
+texture = ExtResource("2_qtm0e")
+script = ExtResource("3_qtm0e")
+lifetime = 0.5

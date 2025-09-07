@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://derl2h3xjy4ia"
+path="res://.godot/imported/single_cicada_1.wav-03528a4ac8d61b5c876b17f6776c3029.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/FX/One Shots/single_cicada_1.wav"
+dest_files=["res://.godot/imported/single_cicada_1.wav-03528a4ac8d61b5c876b17f6776c3029.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

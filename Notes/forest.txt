@@ -1,0 +1,10 @@
+Put a hazy gradient in the back, like in Angel's Egg. The trees will be lit up on the edges of the forest only. The rest will be dark dark, revealing the gradient in cracks. 
+
+COLORS:
+#0e0e10 (darkness)
+#5a828c (highlights)
+#1f394a (wood)
+#1d3e4d (grass)
+
+#557783 (gradient light)
+#1c384d (gradient dark)

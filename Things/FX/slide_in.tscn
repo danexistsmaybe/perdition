@@ -1,0 +1,16 @@
+[gd_scene load_steps=5 format=3 uid="uid://cfvc8hs2vhykw"]
+
+[ext_resource type="Shader" uid="uid://bf6nk482kddja" path="res://Resources/Shaders/slide_in.gdshader" id="1_oyn4g"]
+[ext_resource type="Texture2D" uid="uid://cnirukbqp4fha" path="res://Assets/Misc/black1x1.png" id="2_oyn4g"]
+[ext_resource type="Script" uid="uid://5cm6joc3k2pf" path="res://Scripts/Misc/suicide.gd" id="3_btlg3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hysoa"]
+shader = ExtResource("1_oyn4g")
+
+[node name="SlideIn" type="Sprite2D"]
+z_index = 10
+material = SubResource("ShaderMaterial_hysoa")
+scale = Vector2(180, 180)
+texture = ExtResource("2_oyn4g")
+script = ExtResource("3_btlg3")
+lifetime = 1e+08
